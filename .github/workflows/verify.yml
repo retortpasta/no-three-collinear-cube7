@@ -1,0 +1,20 @@
+name: Verify research note
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay the published checks
+        run: |
+          python3 -I -B verify.py
+          c++ -O3 -std=c++17 neighborhood.cpp -o /tmp/neighborhood
+          /tmp/neighborhood zhuang74.txt 11
+          /tmp/neighborhood zhuang74.txt 11 --allow-equal
+          c++ -O3 -std=c++17 orbit_search.cpp -o /tmp/orbits
+          python3 -I -B subgroups.py --min-order 4 --executable /tmp/orbits
