@@ -1,4 +1,4 @@
-# No-three-in-line sets in the seven-cube
+# No three collinear in the 7 by 7 by 7 grid
 
 **Yusuke Saito** · 11 December 2026 · AI-assisted with OpenAI Codex · Unrefereed
 
